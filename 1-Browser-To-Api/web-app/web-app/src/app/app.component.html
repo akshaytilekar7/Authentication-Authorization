@@ -1,0 +1,33 @@
+<main>
+  <h1>Auth POC - Browser to API</h1>
+
+  @if (!isAuthenticated) {
+    <p>You are not logged in.</p>
+    <button (click)="login()">Login</button>
+  } @else {
+    <p>You are logged in.</p>
+    <button (click)="logout()">Logout</button>
+
+    <h3>Call API</h3>
+    <button (click)="callApi('whoami')">/whoami</button>
+    <button (click)="callApi('cases')">/cases (scope case.read)</button>
+    <button (click)="callApi('admin/ping')">/admin/ping (role admin)</button>
+
+    <h3>Cases (ownership)</h3>
+    <input #title placeholder="case title" value="my case" />
+    <button (click)="createCase(title.value)">POST /cases (scope case.write)</button>
+    <br />
+    <input #caseId placeholder="case id" size="40" [value]="lastCaseId" />
+    <button (click)="callApi('cases/' + caseId.value)">GET /cases/{{ '{' }}id{{ '}' }} (owner or admin)</button>
+
+    <pre>{{ apiResult }}</pre>
+
+    <h3>User info (from id token)</h3>
+    <pre>{{ userData | json }}</pre>
+
+    <h3>Access token</h3>
+    <textarea readonly rows="8" cols="100">{{ accessToken }}</textarea>
+  }
+</main>
+
+<router-outlet />

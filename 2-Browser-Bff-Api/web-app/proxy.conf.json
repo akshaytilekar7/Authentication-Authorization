@@ -1,0 +1,6 @@
+{
+  "/bff": {
+    "target": "http://localhost:5140",
+    "secure": false
+  }
+}

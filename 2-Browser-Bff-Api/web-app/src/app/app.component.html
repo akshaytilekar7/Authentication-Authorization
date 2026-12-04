@@ -1,0 +1,14 @@
+<h1>Browser → BFF → API</h1>
+
+@if (checked) {
+  @if (userName) {
+    <p>Signed in as <strong>{{ userName }}</strong> <button (click)="logout()">Logout</button></p>
+    <button (click)="load()">Call /bff/api/weatherforecast</button>
+  } @else {
+    <p>Not signed in.</p>
+    <button (click)="login()">Login</button>
+  }
+}
+
+@if (error) { <p class="error">{{ error }}</p> }
+<pre>{{ result | json }}</pre>
